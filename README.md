@@ -99,3 +99,30 @@ journey
 
 뷰어: GitHub, VSCode의 Mermaid 플러그인, 또는 https://mermaid.live/ 에 붙여넣어 확인하세요.
 
+
+```mermaid
+flowchart TD  
+    %% 시작  
+    Start([Start]) --> I_Init[i = 0]
+
+    %% i 루프  
+    I_Init --> I_Cond{i < N?}  
+    I_Cond -- Yes --> J_Init[j = 0]  
+    I_Cond -- No --> End([End])
+
+    %% j 루프  
+    J_Init --> J_Cond{j < M?}  
+    J_Cond -- Yes --> K_Init[k = 0]  
+    J_Cond -- No --> I_Inc[i = i + 1]
+
+    %% k 루프  
+    K_Init --> K_Cond{k < P?}  
+    K_Cond -- Yes --> Body[// kernel body<br/>process(i,j,k)]  
+    K_Cond -- No --> J_Inc[j = j + 1]
+
+    %% 루프 증감 및 되돌아가기  
+    Body --> K_Inc[k = k + 1]  
+    K_Inc --> K_Cond  
+    J_Inc --> J_Cond  
+    I_Inc --> I_Cond  
+```
