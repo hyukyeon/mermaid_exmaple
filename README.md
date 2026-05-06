@@ -102,7 +102,7 @@ journey
 
 ```mermaid
 flowchart TD  
-    %% 시작  
+    %% 시작  .
     Start([Start]) --> I_Init[i = 0]
 
     %% i 루프  
